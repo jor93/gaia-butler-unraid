@@ -12,7 +12,3 @@ install the two containers.
 
 <p align="center"><img src="icons/gaia-butler.png" alt="Container icon" width="96">&nbsp;&nbsp;&nbsp;<img src="assets/avatar.png" alt="Bot avatar" width="96"></p>
 <p align="center"><sub>Container icon in Unraid · the bot in Discord</sub></p>
-
-Install: copy both templates to `/boot/config/plugins/dockerMan/templates-user/` (as `my-butler.xml` and
-`my-hermes.xml`), then Docker → Add Container → pick the template. Fill in `OLLAMA_ADDRESS` (your Ollama host and
-port) and, in the Hermes template, your Discord user ID.
