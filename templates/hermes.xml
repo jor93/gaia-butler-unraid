@@ -2,7 +2,7 @@
 <!-- Hermes for the chat prototype (#36): decision 0002 "hermes", mounts of docs/architecture/overview.md "Mounts".
      Install: docs/operations/prototype.md. Autostart stays off in Unraid's Docker page; the person starts it by hand. -->
 <Container version="2">
-  <Name>hermes</Name>
+  <Name>gaia-hermes</Name>
   <Repository>nousresearch/hermes-agent:v1.0.3@sha256:a573bcc2879965f535d2f4be4dae7165df041f162872afde5ad5d87064682761</Repository>
   <Registry>https://hub.docker.com/r/nousresearch/hermes-agent</Registry>
   <Network>butler-internal</Network>
@@ -32,7 +32,7 @@
   <Config Name="PGID" Target="PGID" Default="10000" Mode="" Description="Hermes's GID, never 100 (users)" Type="Variable" Display="always" Required="true" Mask="false">10000</Config>
   <Config Name="HTTP_PROXY" Target="HTTP_PROXY" Default="http://172.31.250.2:3128" Mode="" Description="Squid's hermes port, for the Ollama call" Type="Variable" Display="always" Required="true" Mask="false">http://172.31.250.2:3128</Config>
   <Config Name="HTTPS_PROXY" Target="HTTPS_PROXY" Default="http://172.31.250.2:3128" Mode="" Description="Squid denies and logs" Type="Variable" Display="always" Required="true" Mask="false">http://172.31.250.2:3128</Config>
-  <Config Name="NO_PROXY" Target="NO_PROXY" Default="butler,172.31.250.2" Mode="" Description="The butler's bridge, direct" Type="Variable" Display="always" Required="true" Mask="false">butler,172.31.250.2</Config>
+  <Config Name="NO_PROXY" Target="NO_PROXY" Default="gaia-butler,172.31.250.2" Mode="" Description="The butler's bridge, direct" Type="Variable" Display="always" Required="true" Mask="false">gaia-butler,172.31.250.2</Config>
   <Config Name="HERMES_WRITE_SAFE_ROOT" Target="HERMES_WRITE_SAFE_ROOT" Default="/opt/data/workspace" Mode="" Description="The only folder the agent may write to" Type="Variable" Display="always" Required="true" Mask="false">/opt/data/workspace</Config>
   <Config Name="HERMES_SKIP_CONFIG_MIGRATION" Target="HERMES_SKIP_CONFIG_MIGRATION" Default="1" Mode="" Description="config.yaml is read-only" Type="Variable" Display="always" Required="true" Mask="false">1</Config>
   <Config Name="HERMES_API_TIMEOUT" Target="HERMES_API_TIMEOUT" Default="1800" Mode="" Description="Seconds to wait for the CPU model" Type="Variable" Display="always" Required="true" Mask="false">1800</Config>

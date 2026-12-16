@@ -1,14 +1,17 @@
 <?xml version="1.0"?>
 <!-- The butler for the chat prototype (#36): decision 0002 "butler", mounts of docs/architecture/overview.md "Mounts";
-     no MCP, no web search yet. Docker refuses a second network "bridge" next to a user-defined one in Extra Parameters
-     ("cannot attach both user-defined and non-user-defined network-modes"), so the person connects Bridge once after
-     each install: docs/operations/prototype.md. The digest comes from the person's run of publish.yml. -->
+     Main network butler-internal with the fixed IP; butler-out, a plain user-defined bridge, is the way out (Discord,
+     Ollama, the web), as Unraid's Additional Networks (ExtraNetworks; Unraid lists only user-defined networks there),
+     connected after creating the container and after every edit and update.
+     Docker refuses a second network in Extra Parameters. Repository follows latest: an update is Force Update in
+     Unraid, never automatic. -->
 <Container version="2">
-  <Name>butler</Name>
+  <Name>gaia-butler</Name>
   <Repository>ghcr.io/jor93/gaia-butler:latest</Repository>
   <Registry>https://github.com/jor93/gaia-butler/pkgs/container/gaia-butler</Registry>
   <Network>butler-internal</Network>
   <MyIP>172.31.250.2</MyIP>
+  <ExtraNetworks>butler-out</ExtraNetworks>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
   <Project>https://github.com/jor93/gaia-butler</Project>
