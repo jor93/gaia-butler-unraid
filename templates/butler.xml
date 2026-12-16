@@ -5,7 +5,7 @@
      each install: docs/operations/prototype.md. The digest comes from the person's run of publish.yml. -->
 <Container version="2">
   <Name>butler</Name>
-  <Repository>ghcr.io/jor93/gaia-butler@sha256:96596251b8cec01e8dcec134cb50a1da5c7985c7f16f37a0a386846d9d3a0063</Repository>
+  <Repository>ghcr.io/jor93/gaia-butler:latest</Repository>
   <Registry>https://github.com/jor93/gaia-butler/pkgs/container/gaia-butler</Registry>
   <Network>butler-internal</Network>
   <MyIP>172.31.250.2</MyIP>
