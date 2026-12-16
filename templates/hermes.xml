@@ -1,6 +1,9 @@
 <?xml version="1.0"?>
 <!-- Hermes for the chat prototype (#36): decision 0002 "hermes", mounts of docs/architecture/overview.md "Mounts".
-     Install: docs/operations/prototype.md. Autostart stays off in Unraid's Docker page; the person starts it by hand. -->
+     Install: docs/operations/prototype.md. Autostart stays off in Unraid's Docker page; the person starts it by hand.
+     Decision 0012: the start script runs the self-test, then the gateway in the foreground; /update makes the gateway
+     exit 75 once idle and on-failure starts the container again with fresh mounts. A failed self-test exits 0 and stays
+     down. KILL lets s6's root supervisors stop Hermes's own processes, so the container ends when the gateway does. -->
 <Container version="2">
   <Name>gaia-hermes</Name>
   <Repository>nousresearch/hermes-agent:v1.0.3@sha256:a573bcc2879965f535d2f4be4dae7165df041f162872afde5ad5d87064682761</Repository>
@@ -14,8 +17,8 @@
   <Category>Tools:</Category>
   <WebUI/>
   <Icon>https://raw.githubusercontent.com/jor93/gaia-butler-unraid/main/icons/gaia-butler.png</Icon>
-  <ExtraParams>--cpus=2 --memory=4g --pids-limit=512 --security-opt=no-new-privileges --sysctl net.ipv6.conf.all.disable_ipv6=1 --cap-drop=ALL --cap-add=CHOWN --cap-add=DAC_OVERRIDE --cap-add=SETUID --cap-add=SETGID --restart=no</ExtraParams>
-  <PostArgs>gateway run</PostArgs>
+  <ExtraParams>--cpus=2 --memory=4g --pids-limit=512 --security-opt=no-new-privileges --sysctl net.ipv6.conf.all.disable_ipv6=1 --cap-drop=ALL --cap-add=CHOWN --cap-add=DAC_OVERRIDE --cap-add=SETUID --cap-add=SETGID --cap-add=KILL --restart=on-failure</ExtraParams>
+  <PostArgs>/opt/hermes/.venv/bin/python /opt/data/plugins/butler-bridge/start.py gateway run --no-supervise</PostArgs>
   <Config Name="Data" Target="/opt/data" Default="/mnt/user/appdata/hermes" Mode="rw" Description="Sessions, state.db, logs, workspace; 10000:10000 mode 0750" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/hermes</Config>
   <Config Name="Butler config" Target="/opt/butler-config" Default="/mnt/user/appdata/butler/config" Mode="ro" Description="Gate code and gate.json" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/butler/config</Config>
   <Config Name="config.yaml" Target="/opt/data/config.yaml" Default="/mnt/user/appdata/butler/config/config.yaml" Mode="ro" Description="Hermes settings from git" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/butler/config/config.yaml</Config>
@@ -36,5 +39,6 @@
   <Config Name="HERMES_WRITE_SAFE_ROOT" Target="HERMES_WRITE_SAFE_ROOT" Default="/opt/data/workspace" Mode="" Description="The only folder the agent may write to" Type="Variable" Display="always" Required="true" Mask="false">/opt/data/workspace</Config>
   <Config Name="HERMES_SKIP_CONFIG_MIGRATION" Target="HERMES_SKIP_CONFIG_MIGRATION" Default="1" Mode="" Description="config.yaml is read-only" Type="Variable" Display="always" Required="true" Mask="false">1</Config>
   <Config Name="HERMES_API_TIMEOUT" Target="HERMES_API_TIMEOUT" Default="1800" Mode="" Description="Seconds to wait for the CPU model" Type="Variable" Display="always" Required="true" Mask="false">1800</Config>
+  <Config Name="HERMES_GATEWAY_NO_SUPERVISE" Target="HERMES_GATEWAY_NO_SUPERVISE" Default="1" Mode="" Description="The gateway runs as the container's command, never as an s6 service that skips the self-test" Type="Variable" Display="always" Required="true" Mask="false">1</Config>
   <Config Name="HERMES_HOME_MODE" Target="HERMES_HOME_MODE" Default="0750" Mode="" Description="The butler reads the data folder through group 10000" Type="Variable" Display="always" Required="true" Mask="false">0750</Config>
 </Container>
