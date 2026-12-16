@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!-- Hermes for the chat prototype (#36): decision 0002 "hermes", mounts of docs/architecture/overview.md "Mounts".
+     Install: docs/operations/prototype.md. Autostart stays off in Unraid's Docker page; the person starts it by hand. -->
+<Container version="2">
+  <Name>hermes</Name>
+  <Repository>nousresearch/hermes-agent:v1.0.3@sha256:a573bcc2879965f535d2f4be4dae7165df041f162872afde5ad5d87064682761</Repository>
+  <Registry>https://hub.docker.com/r/nousresearch/hermes-agent</Registry>
+  <Network>butler-internal</Network>
+  <MyIP>172.31.250.3</MyIP>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Project>https://github.com/jor93/gaia-butler</Project>
+  <Overview>LocalAI's agent: Hermes on the internal network only, no internet, no published ports, no secret.</Overview>
+  <Category>Tools:</Category>
+  <WebUI/>
+  <Icon>https://raw.githubusercontent.com/jor93/gaia-butler-unraid/main/icons/gaia-butler.png</Icon>
+  <ExtraParams>--cpus=2 --memory=4g --pids-limit=512 --security-opt=no-new-privileges --sysctl net.ipv6.conf.all.disable_ipv6=1 --cap-drop=ALL --cap-add=CHOWN --cap-add=DAC_OVERRIDE --cap-add=SETUID --cap-add=SETGID --restart=no</ExtraParams>
+  <PostArgs>gateway run</PostArgs>
+  <Config Name="Data" Target="/opt/data" Default="/mnt/user/appdata/hermes" Mode="rw" Description="Sessions, state.db, logs, workspace; 10000:10000 mode 0750" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/hermes</Config>
+  <Config Name="Butler config" Target="/opt/butler-config" Default="/mnt/user/appdata/butler/config" Mode="ro" Description="Gate code and gate.json" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/butler/config</Config>
+  <Config Name="config.yaml" Target="/opt/data/config.yaml" Default="/mnt/user/appdata/butler/config/config.yaml" Mode="ro" Description="Hermes settings from git" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/butler/config/config.yaml</Config>
+  <Config Name="SOUL.md" Target="/opt/data/SOUL.md" Default="/mnt/user/appdata/butler/config/SOUL.md" Mode="ro" Description="Agent definition from git" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/butler/config/SOUL.md</Config>
+  <Config Name="Memory" Target="/opt/data/memories" Default="/mnt/user/appdata/butler/config/memory" Mode="ro" Description="MEMORY.md, USER.md from git" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/butler/config/memory</Config>
+  <Config Name="Plugins" Target="/opt/data/plugins" Default="/mnt/user/appdata/butler/config/plugins" Mode="ro" Description="Only butler-bridge" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/butler/config/plugins</Config>
+  <Config Name="Hooks (empty)" Target="/opt/data/hooks" Default="/mnt/user/appdata/butler/config/empty" Mode="ro" Description="Empty folder" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/butler/config/empty</Config>
+  <Config Name="Skills (empty)" Target="/opt/data/skills" Default="/mnt/user/appdata/butler/config/empty" Mode="ro" Description="Empty folder" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/butler/config/empty</Config>
+  <Config Name="Cron (empty)" Target="/opt/data/cron" Default="/mnt/user/appdata/butler/config/empty" Mode="ro" Description="Empty folder" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/butler/config/empty</Config>
+  <Config Name=".env (empty)" Target="/opt/data/.env" Default="/mnt/user/appdata/butler/config/empty-file" Mode="ro" Description="Empty file" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/butler/config/empty-file</Config>
+  <Config Name="auth.json (empty)" Target="/opt/data/auth.json" Default="/mnt/user/appdata/butler/config/empty-file" Mode="ro" Description="Empty file" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/butler/config/empty-file</Config>
+  <Config Name="BUTLER_ALLOWED_USERS" Target="BUTLER_ALLOWED_USERS" Default="" Mode="" Description="Your numeric Discord user ID; the bridge's second check" Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="PUID" Target="PUID" Default="10000" Mode="" Description="Hermes's UID, never 99" Type="Variable" Display="always" Required="true" Mask="false">10000</Config>
+  <Config Name="PGID" Target="PGID" Default="10000" Mode="" Description="Hermes's GID, never 100 (users)" Type="Variable" Display="always" Required="true" Mask="false">10000</Config>
+  <Config Name="HTTP_PROXY" Target="HTTP_PROXY" Default="http://172.31.250.2:3128" Mode="" Description="Squid's hermes port, for the Ollama call" Type="Variable" Display="always" Required="true" Mask="false">http://172.31.250.2:3128</Config>
+  <Config Name="HTTPS_PROXY" Target="HTTPS_PROXY" Default="http://172.31.250.2:3128" Mode="" Description="Squid denies and logs" Type="Variable" Display="always" Required="true" Mask="false">http://172.31.250.2:3128</Config>
+  <Config Name="NO_PROXY" Target="NO_PROXY" Default="butler,172.31.250.2" Mode="" Description="The butler's bridge, direct" Type="Variable" Display="always" Required="true" Mask="false">butler,172.31.250.2</Config>
+  <Config Name="HERMES_WRITE_SAFE_ROOT" Target="HERMES_WRITE_SAFE_ROOT" Default="/opt/data/workspace" Mode="" Description="The only folder the agent may write to" Type="Variable" Display="always" Required="true" Mask="false">/opt/data/workspace</Config>
+  <Config Name="HERMES_SKIP_CONFIG_MIGRATION" Target="HERMES_SKIP_CONFIG_MIGRATION" Default="1" Mode="" Description="config.yaml is read-only" Type="Variable" Display="always" Required="true" Mask="false">1</Config>
+  <Config Name="HERMES_API_TIMEOUT" Target="HERMES_API_TIMEOUT" Default="1800" Mode="" Description="Seconds to wait for the CPU model" Type="Variable" Display="always" Required="true" Mask="false">1800</Config>
+  <Config Name="HERMES_HOME_MODE" Target="HERMES_HOME_MODE" Default="0750" Mode="" Description="The butler reads the data folder through group 10000" Type="Variable" Display="always" Required="true" Mask="false">0750</Config>
+</Container>

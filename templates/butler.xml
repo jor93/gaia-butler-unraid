@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- The butler for the chat prototype (#36): decision 0002 "butler", mounts of docs/architecture/overview.md "Mounts";
+     no MCP, no web search yet. Docker refuses a second network "bridge" next to a user-defined one in Extra Parameters
+     ("cannot attach both user-defined and non-user-defined network-modes"), so the person connects Bridge once after
+     each install: docs/operations/prototype.md. The digest comes from the person's run of publish.yml. -->
+<Container version="2">
+  <Name>butler</Name>
+  <Repository>ghcr.io/jor93/gaia-butler@sha256:96596251b8cec01e8dcec134cb50a1da5c7985c7f16f37a0a386846d9d3a0063</Repository>
+  <Registry>https://github.com/jor93/gaia-butler/pkgs/container/gaia-butler</Registry>
+  <Network>butler-internal</Network>
+  <MyIP>172.31.250.2</MyIP>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Project>https://github.com/jor93/gaia-butler</Project>
+  <Overview>LocalAI's butler: the Discord bot, the bridge to Hermes and Squid, the only way out for Hermes.</Overview>
+  <Category>Tools:</Category>
+  <WebUI/>
+  <Icon>https://raw.githubusercontent.com/jor93/gaia-butler-unraid/main/icons/gaia-butler.png</Icon>
+  <ExtraParams>--init --cpus=1 --memory=1g --pids-limit=512 --cap-drop=ALL --cap-add=CHOWN --cap-add=NET_ADMIN --cap-add=SETUID --cap-add=SETGID --cap-add=SETPCAP --security-opt=no-new-privileges --sysctl net.ipv6.conf.all.disable_ipv6=1 --restart=unless-stopped</ExtraParams>
+  <PostArgs/>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/butler" Mode="rw" Description="Settings (butler.env, created on the first start, root:10010 0640; the app addresses are in it), config, exports, logs; 10010:10010 mode 0700" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/butler</Config>
+  <Config Name="Hermes data" Target="/hermes-data" Default="/mnt/user/appdata/hermes" Mode="ro" Description="Read through group 10000" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/hermes</Config>
+  <Config Name="BUTLER_INTERNAL_IP" Target="BUTLER_INTERNAL_IP" Default="172.31.250.2" Mode="" Description="Address of Squid's hermes port and the bridge" Type="Variable" Display="always" Required="true" Mask="false">172.31.250.2</Config>
+  <Config Name="OLLAMA_ADDRESS" Target="OLLAMA_ADDRESS" Default="" Mode="" Description="Your Ollama host and port, e.g. 192.168.1.10:11434 (for Squid's hermes port and the firewall)" Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="HTTPS_PROXY" Target="HTTPS_PROXY" Default="http://127.0.0.1:3128" Mode="" Description="Squid's butler port, for Discord" Type="Variable" Display="always" Required="true" Mask="false">http://127.0.0.1:3128</Config>
+  <Config Name="NO_PROXY" Target="NO_PROXY" Default="172.31.250.2" Mode="" Description="No app hosts yet (#5 adds them)" Type="Variable" Display="always" Required="true" Mask="false">172.31.250.2</Config>
+  <Config Name="NODE_USE_ENV_PROXY" Target="NODE_USE_ENV_PROXY" Default="1" Mode="" Description="Node uses HTTPS_PROXY and NO_PROXY" Type="Variable" Display="always" Required="true" Mask="false">1</Config>
+</Container>
